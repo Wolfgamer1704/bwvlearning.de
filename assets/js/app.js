@@ -372,7 +372,7 @@
       for (let round = 0; out.length < n && round < 1000; round++) { let any = false; keys.forEach((k) => { if (out.length < n && groups[k][round]) { out.push(groups[k][round]); any = true; } }); if (!any) break; }
       return out;
     };
-    plan.gens.filter((k) => !topicOff(f, FACH[f].gens[k].topic)).forEach((k) => tasks.push(genTask(FACH[f].gens, k, r, { satz: 'blatt' })));
+    r.shuffle(plan.gens.filter((k) => !topicOff(f, FACH[f].gens[k].topic))).forEach((k) => tasks.push(genTask(FACH[f].gens, k, r, { satz: 'blatt' })));
     balanced(D.mc[f].filter(isOn(f)), plan.mc).map((m) => mcInst(m, r)).forEach((m) => tasks.push({ kind: 'mc', topic: m.t, lbl: m.lbl, pts: 1, prompt: m.q, w: m.w, opts: m.fix ? m.o.map((t, i) => ({ t, c: i === m.a })) : r.shuffle(m.o.map((t, i) => ({ t, c: i === m.a }))), user: null }));
     balanced(D.self[f].filter(isOn(f)), plan.self).map((m) => selfInst(m, r)).forEach((m) => tasks.push({ kind: 'self', topic: m.t, pts: m.pts, prompt: m.q, model: m.m, user: '', rating: null }));
     tasks.forEach((t, i) => { t.n = i + 1; if (t.kind === 'input') t.user = ''; });
@@ -409,7 +409,7 @@
   // deine Antwort, richtige Antwort); Freitext unter voller Punktzahl mit ◐. „Code Version“ = Stand der Website.
   // Der Token darf nur erstellen und aktualisieren.
   // Code-Version: bei jeder Änderung an der Website hochzählen, wird in Baserow („Code Version“) mitgespeichert
-  const CODE_VERSION = 'v5 · 08.12.2026';
+  const CODE_VERSION = 'v7 · 08.12.2026';
   const BASEROW = {
     url: 'https://api.baserow.io/api/database/rows/table/1332609/',
     token: 'hu1mpYN2Vg0rOs0b0W71VpQML1dGKocX'
